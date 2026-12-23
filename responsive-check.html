@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FresherFirst responsive checks</title><style>body{font:16px system-ui;max-width:900px;margin:24px auto;padding:12px}pre{white-space:pre-wrap;line-height:1.6}#frames{position:absolute;left:-20000px;top:0}</style><h1>FresherFirst responsive checks</h1><p>Tests the published job board at representative phone, landscape, tablet and desktop widths.</p><pre id="result" aria-live="polite">Running…</pre><div id="frames" aria-hidden="true"></div><script>
+const sizes=[[320,568],[360,800],[375,667],[390,844],[412,915],[430,932],[568,320],[768,1024],[820,1180],[1024,768],[1440,900]];
+const out=document.getElementById('result'),frames=document.getElementById('frames');
+async function check([w,h]){
+ const frame=document.createElement('iframe');frame.style.width=w+'px';frame.style.height=h+'px';frame.style.border=0;frame.src='./?responsive-check='+w;frames.append(frame);
+ try{
+ await new Promise((resolve,reject)=>{frame.onload=resolve;setTimeout(()=>reject(Error('load timeout')),10000)});
+ const d=frame.contentDocument,win=frame.contentWindow;
+ for(let i=0;i<50&&!d.querySelector('.job');i++)await new Promise(r=>setTimeout(r,150));
+ const job=d.querySelector('.job'),search=d.querySelector('#search'),type=d.querySelector('#type'),location=d.querySelector('#location');
+ const viewport=d.documentElement.clientWidth,overflow=d.documentElement.scrollWidth>viewport+1;
+ const touch=['.search','.type','.location','.apply'].map(s=>Math.round(d.querySelector(s)?.getBoundingClientRect().height||0));
+ const minTouch=Math.min(...touch);
+ if(!job)throw Error('No current listing to check; verify feed freshness');
+ const link=job.querySelector('.apply').href;
+ const emit=(e,n)=>e.dispatchEvent(new win.Event(n,{bubbles:true}));
+ search.value='not-a-real-job';emit(search,'input');const noMatch=!d.querySelector('.job');
+ search.value='Amazon';emit(search,'input');const found=!!d.querySelector('.job');
+ type.value='Internship';emit(type,'change');const filtered=!d.querySelector('.job');
+ type.value='';emit(type,'change');location.value='Bengaluru, Karnataka';emit(location,'change');const locationFound=!!d.querySelector('.job');
+ const success=!overflow&&minTouch>=44&&noMatch&&found&&filtered&&locationFound&&link.startsWith('https://www.amazon.jobs/');
+ return (success?'PASS':'FAIL')+' '+w+' × '+h+' | '+(overflow?'overflow':'no horizontal overflow')+' | minimum target '+minTouch+'px | filters '+(noMatch&&found&&filtered&&locationFound?'pass':'fail')+' | application link '+(link.startsWith('https://www.amazon.jobs/')?'pass':'fail');
+ }catch(e){return 'FAIL '+w+' × '+h+' | '+e.message}finally{frame.remove()}
+}
+(async()=>{const lines=await Promise.all(sizes.map(check));out.textContent=lines.join('\n')+'\n\n'+lines.filter(s=>s.startsWith('PASS')).length+' of '+lines.length+' passed.'})();
+</script></html>
