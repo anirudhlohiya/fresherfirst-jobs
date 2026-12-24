@@ -1,1 +1,28 @@
-[{"id":"amazon-10595858","company":"Amazon","title":"Quality Assurance Tech 1","location":"Bengaluru, Karnataka","type":"Full-time","qualification":"Students or graduates in computer science, computer engineering or related fields; programming and CS fundamentals.","applyUrl":"https://www.amazon.jobs/en/jobs/10595858/quality-assurance-tech-1","jobId":"10595858","verifiedAt":"2026-12-23","status":"open","expiresAt":null}]
+[
+  {
+    "id": "1f8d8ade230facd0f58d0a52",
+    "company": "Accenture",
+    "title": "Web Developer New Associate",
+    "location": "Mumbai",
+    "type": "Full-time",
+    "qualification": "Any graduation; 0–1 years of experience; AEM, HTML and CSS",
+    "applyUrl": "https://www.accenture.com/in-en/careers/jobdetails?SRC=RECNau&id=AIOC-S01674392_en&title=Web+Developer+New+Associate",
+    "jobId": "AIOC-S01674392",
+    "verifiedAt": "2026-12-24",
+    "status": "open",
+    "expiresAt": null
+  },
+  {
+    "id": "amazon-10595858",
+    "company": "Amazon",
+    "title": "Quality Assurance Tech 1",
+    "location": "Bengaluru, Karnataka",
+    "type": "Full-time",
+    "qualification": "Students or graduates in computer science, computer engineering or related fields; programming and CS fundamentals.",
+    "applyUrl": "https://www.amazon.jobs/en/jobs/10595858/quality-assurance-tech-1",
+    "jobId": "10595858",
+    "verifiedAt": "2026-12-23",
+    "status": "open",
+    "expiresAt": null
+  }
+]
