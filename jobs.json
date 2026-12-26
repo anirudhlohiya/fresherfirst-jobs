@@ -1,5 +1,18 @@
 [
   {
+    "id": "956ea3b776cef8d72e787c89",
+    "company": "SAP",
+    "title": "Data and Applied Science Associate",
+    "location": "Bengaluru",
+    "type": "Full-time, hybrid",
+    "qualification": "Relevant bachelor's or master's degree; 1+ year of software development; Java, CAP, CDS, HANA, Kafka, JavaScript",
+    "applyUrl": "https://jobs.sap.com/en/jobs/744000168482790/data-and-applied-science-associate/",
+    "jobId": "REF5572B",
+    "verifiedAt": "2026-12-26",
+    "status": "open",
+    "expiresAt": null
+  },
+  {
     "id": "068d9a2c49af4b8c5e80e472",
     "company": "Nielsen",
     "title": "Content Operations Editor I",
