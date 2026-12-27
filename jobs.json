@@ -1,5 +1,18 @@
 [
   {
+    "id": "9bd87c952f3ab67bbc76a2e4",
+    "company": "Landor",
+    "title": "Springboard Internship - Architecture",
+    "location": "Mumbai",
+    "type": "Internship",
+    "qualification": "See official listing for requirements",
+    "applyUrl": "https://job-boards.greenhouse.io/landor/jobs/8354827",
+    "jobId": "8354827",
+    "verifiedAt": "2026-12-27",
+    "status": "open",
+    "expiresAt": null
+  },
+  {
     "id": "ad2e4b4ce47dec8c9832b9db",
     "company": "Citi",
     "title": "Credit Portfolio Analytics Analyst I",
